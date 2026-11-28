@@ -1,10 +1,11 @@
-"""Generate refined Obsidian Dark and Pearl Light hero and compact action badges for Krushilmodi1."""
+"""Generate refined Obsidian Dark and Pearl Light hero, compact CTAs, and Data Engineering pipeline SVG."""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 HERO_DIR = ROOT / "assets" / "hero"
 UI_DIR = ROOT / "assets" / "ui"
+DIAG_DIR = ROOT / "assets" / "diagrams"
 
 ART = Path(r"C:\Users\Aryan\.gemini\antigravity\brain\38c9bc11-0f09-4f4d-85f0-72df4684ac07")
 PORTFOLIO_BG = Path(r"C:\Users\Aryan\Desktop\portfolio\public\backgrounds")
@@ -44,15 +45,15 @@ def cover_resize(img: Image.Image, target_w: int, target_h: int, anchor_y: float
 
 
 def build_hero(theme: str) -> None:
-    """Clean 1280x340 editorial hero readable even on narrow mobile viewports."""
-    W, H = 2560, 680  # Supersampled 2x -> 1280x340 final
+    """Clean 1280x320 editorial alpine hero banner readable on desktop & mobile."""
+    W, H = 2560, 640
     base = cover_resize(Image.open(WALLPAPERS[theme]), W, H, anchor_y=0.52)
 
     scrim = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     sd = ImageDraw.Draw(scrim)
     for col in range(W):
         frac = max(0.0, 1.0 - (col / (W * 0.78)))
-        alpha = int((175 if theme == "dark" else 195) * (0.28 + 0.72 * (frac ** 1.25)))
+        alpha = int((175 if theme == "dark" else 198) * (0.28 + 0.72 * (frac ** 1.25)))
         fill = (8, 12, 18, alpha) if theme == "dark" else (245, 247, 250, alpha)
         sd.line([(col, 0), (col, H)], fill=fill)
     base = Image.alpha_composite(base, scrim)
@@ -61,40 +62,33 @@ def build_hero(theme: str) -> None:
     fg = (240, 245, 249, 255) if theme == "dark" else (20, 37, 50, 255)
     sub = (182, 202, 219, 250) if theme == "dark" else (58, 82, 102, 255)
     accent = (141, 185, 213, 255) if theme == "dark" else (56, 109, 148, 255)
-
-    # Restrained corner hairlines (clean framing without tiny crammed cards)
     border_c = (141, 185, 213, 68) if theme == "dark" else (56, 109, 148, 65)
-    d.rounded_rectangle((28, 28, W - 28, H - 28), radius=36, outline=border_c, width=3)
+    d.rounded_rectangle((28, 28, W - 28, H - 28), radius=34, outline=border_c, width=3)
 
     px = 136
-    d.text((px, 146), "DATA, INTELLIGENCE & ENGINEERING", font=load_font("semi", 32), fill=accent)
-    d.text((px - 4, 210), "Krushil Modi", font=load_font("bold", 168), fill=fg)
-    d.text((px, 434), "Finding meaning in data. Engineering what comes next.", font=load_font("italic", 46), fill=sub)
+    d.text((px, 128), "ASPIRING DATA ENGINEER  ·  M.SC. BIG DATA ANALYTICS & AI", font=load_font("semi", 31), fill=accent)
+    d.text((px - 4, 192), "Krushil Modi", font=load_font("bold", 168), fill=fg)
+    d.text((px, 414), "Finding meaning in data. Engineering what comes next.", font=load_font("italic", 44), fill=sub)
 
-    out = base.resize((1280, 340), Image.Resampling.LANCZOS).convert("RGB")
+    out = base.resize((1280, 320), Image.Resampling.LANCZOS).convert("RGB")
     dest = HERO_DIR / f"hero-{theme}.png"
     out.save(dest, format="PNG", optimize=True)
     print(f"Generated {dest.relative_to(ROOT)}: {dest.stat().st_size // 1024} KB")
 
 
 def build_compact_actions() -> None:
-    """Compact 28px-tall crisp badges matching GitHub content rhythm without oversized pills."""
+    """Compact 28px-tall crisp badges preventing oversized pills or underline artifacts."""
     themes = {
-        "dark": {
-            "pbg": "#8DB9D5", "ptx": "#080C12", "pbd": "#B8D5EA",
-            "sbg": "#101821", "stx": "#F0F5F9", "sbd": "#344553", "sac": "#8DB9D5",
-        },
-        "light": {
-            "pbg": "#26516D", "ptx": "#FFFFFF", "pbd": "#386D94",
-            "sbg": "#FFFFFF", "stx": "#142532", "sbd": "#CAD7E1", "sac": "#386D94",
-        },
+        "dark": {"pbg": "#8DB9D5", "ptx": "#080C12", "pbd": "#B8D5EA", "sbg": "#101821", "stx": "#F0F5F9", "sbd": "#344553"},
+        "light": {"pbg": "#26516D", "ptx": "#FFFFFF", "pbd": "#386D94", "sbg": "#FFFFFF", "stx": "#142532", "sbd": "#CAD7E1"},
     }
     specs = [
-        ("portfolio", "Explore Portfolio ↗", 138, True),
+        ("portfolio", "Portfolio ↗", 104, True),
         ("resume", "Resume PDF ↗", 116, True),
-        ("linkedin", "LinkedIn", 84, False),
-        ("leetcode", "LeetCode", 86, False),
-        ("email", "Email", 68, False),
+        ("ai", "Ask My Portfolio ↗", 142, False),
+        ("linkedin", "LinkedIn", 80, False),
+        ("leetcode", "LeetCode", 84, False),
+        ("email", "Email", 66, False),
     ]
     H = 28
     for slug, label, w, primary in specs:
@@ -110,13 +104,49 @@ def build_compact_actions() -> None:
             (UI_DIR / f"cta-{slug}-{theme}.svg").write_text(svg.strip() + "\n", encoding="utf-8")
 
 
+def build_pipeline_diagram() -> None:
+    """High-readability 1080x148 ETL pipeline SVG without tiny text or wasted margins."""
+    DIAG_DIR.mkdir(parents=True, exist_ok=True)
+    stages = [
+        ("01 INGEST", "Grid &amp; Survey", "1,661 cells / 207 rows"),
+        ("02 VALIDATE", "Schema &amp; Bounds", "0 dupes / 0 nulls"),
+        ("03 NORMALIZE", "3 SQLite Tables", "FK + CHECK rules"),
+        ("04 TEST", "Unittest Suite", "5 / 5 assertions pass"),
+        ("05 DELIVER", "Live Dashboards", "Chart.js + Leaflet"),
+    ]
+    themes = {
+        "dark": {"bg": "#0A1018", "card": "#121E2B", "bd": "#344553", "ac": "#8DB9D5", "tx": "#F0F5F9", "sec": "#A8B7C5"},
+        "light": {"bg": "#F5F7FA", "card": "#FFFFFF", "bd": "#CAD7E1", "ac": "#386D94", "tx": "#142532", "sec": "#536778"},
+    }
+    for theme, c in themes.items():
+        nodes = []
+        for idx, (step, title, sub) in enumerate(stages):
+            x = 20 + idx * 212
+            nodes.append(
+                f'<rect x="{x}" y="22" width="192" height="104" rx="14" fill="{c["card"]}" stroke="{c["bd"]}" stroke-width="1.2"/>'
+                f'<text x="{x + 16}" y="47" fill="{c["ac"]}" font-family="{SVG_FONT}" font-size="12" font-weight="700">{step}</text>'
+                f'<text x="{x + 16}" y="74" fill="{c["tx"]}" font-family="{SVG_FONT}" font-size="16" font-weight="700">{title}</text>'
+                f'<text x="{x + 16}" y="99" fill="{c["sec"]}" font-family="{SVG_FONT}" font-size="12.5" font-weight="500">{sub}</text>'
+            )
+            if idx < len(stages) - 1:
+                ax = x + 194
+                nodes.append(f'<path d="M{ax} 74 L{ax + 14} 74 M{ax + 9} 69 L{ax + 14} 74 L{ax + 9} 79" fill="none" stroke="{c["ac"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
+        svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="148" viewBox="0 0 1080 148" role="img" aria-label="Python and SQLite Data Engineering Pipeline Diagram">
+  <rect x="1" y="1" width="1078" height="146" rx="18" fill="{c['bg']}" stroke="{c['bd']}" stroke-width="1"/>
+  {''.join(nodes)}
+</svg>
+"""
+        (DIAG_DIR / f"etl-pipeline-{theme}.svg").write_text(svg.strip() + "\n", encoding="utf-8")
+    print("Generated readable ETL pipeline diagrams (dark & light).")
+
+
 def main() -> None:
     HERO_DIR.mkdir(parents=True, exist_ok=True)
     UI_DIR.mkdir(parents=True, exist_ok=True)
     for t in ("dark", "light"):
         build_hero(t)
     build_compact_actions()
-    print("Generated compact hero banners and 28px action controls.")
+    build_pipeline_diagram()
 
 
 if __name__ == "__main__":
