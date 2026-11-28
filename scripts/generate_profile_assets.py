@@ -375,10 +375,11 @@ def refresh_live_portfolio_shot():
         print(f"Refreshed {dest.relative_to(ROOT)}: {im.size} ({dest.stat().st_size // 1024} KB)")
     uhm_map = Path(r"C:\Users\Aryan\.gemini\antigravity\brain\38c9bc11-0f09-4f4d-85f0-72df4684ac07\browser_evidence\eb6b60a1-ca8e-4107-a300-6df2859d45f3\final_step_20.png")
     if uhm_map.exists():
-        im_m = Image.open(uhm_map).convert("RGB").crop((0, 146, 1007, 754))
+        im_raw = Image.open(uhm_map).convert("RGB")
+        im_m = im_raw.crop((0, 146, min(1007, im_raw.width), im_raw.height))
         dest_m = PROJ_DIR / "uhm-hotspot-explorer.png"
         im_m.save(dest_m, format="PNG", optimize=True)
-        print(f"Height-matched {dest_m.relative_to(ROOT)}: {im_m.size} ({dest_m.stat().st_size // 1024} KB)")
+        print(f"Full-legend {dest_m.relative_to(ROOT)}: {im_m.size} ({dest_m.stat().st_size // 1024} KB)")
 
 
 def main():
