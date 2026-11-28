@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="154" height="34" viewBox="0 0 154 34" role="img" aria-label="Technical Skills">
+  <defs>
+    <linearGradient id="np-skills-dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1A283A"/>
+      <stop offset="100%" stop-color="#131D2B"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.8" y="0.8" width="152.4" height="32.4" rx="16.2" fill="url(#np-skills-dark)" stroke="#A2C7E2" stroke-opacity="0.26" stroke-width="1"/>
+  <path d="M15 13L11.5 16.5L15 20M23 13L26.5 16.5L23 20M20 11.5L18 21.5" fill="none" stroke="#A2C7E2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="34" y="21.5" fill="#EDF4FA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Technical Skills</text>
+</svg>

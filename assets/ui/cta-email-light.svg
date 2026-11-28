@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="38" viewBox="0 0 156 38" role="img" aria-label="Email Krushil">
+  <defs>
+    <linearGradient id="cta-email-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E3EAF1"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.8" y="0.8" width="154.4" height="36.4" rx="19.0" fill="url(#cta-email-light)" stroke="#7299B5" stroke-opacity="0.34" stroke-width="1"/>
+  <rect x="14.5" y="13" width="15" height="12" rx="2.5" fill="none" stroke="#3D6C8E" stroke-width="1.6"/><path d="M15 14.5L22 20L29 14.5" fill="none" stroke="#3D6C8E" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="39" y="23.5" fill="#23384A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Email Krushil</text>
+</svg>

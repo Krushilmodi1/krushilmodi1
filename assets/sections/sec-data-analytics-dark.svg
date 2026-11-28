@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="62" viewBox="0 0 1200 62" role="img" aria-label="01 · DATA ANALYTICS &amp; RESEARCH">
+  <defs>
+    <linearGradient id="sb-data-analytics-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D1520"/>
+      <stop offset="100%" stop-color="#152130"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1198" height="60" rx="16" fill="url(#sb-data-analytics-dark)" stroke="#A2C7E2" stroke-opacity="0.22" stroke-width="1"/>
+  <rect x="16" y="16" width="6" height="30" rx="3" fill="#A2C7E2"/>
+  <text x="34" y="37" fill="#EDF4FA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="0.8">01 · DATA ANALYTICS &amp; RESEARCH</text>
+  <text x="1174" y="36" text-anchor="end" fill="#9FB4C7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500">Flagship Spatial Heatmap Modeling · Multivariate Survey Study</text>
+</svg>

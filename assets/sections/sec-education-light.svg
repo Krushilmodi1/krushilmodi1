@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="62" viewBox="0 0 1200 62" role="img" aria-label="05 · EDUCATION &amp; DEVELOPMENT">
+  <defs>
+    <linearGradient id="sb-education-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F8FAFD"/>
+      <stop offset="100%" stop-color="#EAF0F7"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1198" height="60" rx="16" fill="url(#sb-education-light)" stroke="#7299B5" stroke-opacity="0.30" stroke-width="1"/>
+  <rect x="16" y="16" width="6" height="30" rx="3" fill="#345E7D"/>
+  <text x="34" y="37" fill="#23384A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="0.8">05 · EDUCATION &amp; DEVELOPMENT</text>
+  <text x="1174" y="36" text-anchor="end" fill="#567086" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500">M.Sc. Big Data Analysis · B.C.A. (8.86 CGPA) · Power BI · Credentials</text>
+</svg>

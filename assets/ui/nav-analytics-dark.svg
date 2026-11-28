@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="34" viewBox="0 0 150 34" role="img" aria-label="Data Analytics">
+  <defs>
+    <linearGradient id="np-analytics-dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1A283A"/>
+      <stop offset="100%" stop-color="#131D2B"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.8" y="0.8" width="148.4" height="32.4" rx="16.2" fill="url(#np-analytics-dark)" stroke="#A2C7E2" stroke-opacity="0.26" stroke-width="1"/>
+  <rect x="12" y="16" width="3.5" height="6" rx="1" fill="#A2C7E2"/><rect x="17.5" y="12" width="3.5" height="10" rx="1" fill="#EDF4FA" fill-opacity="0.75"/><rect x="23" y="9.5" width="3.5" height="12.5" rx="1" fill="#A2C7E2" fill-opacity="0.85"/>
+  <text x="34" y="21.5" fill="#EDF4FA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Data Analytics</text>
+</svg>

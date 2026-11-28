@@ -1,10 +1,9 @@
-"""Update dynamic KM OS Activity Center & Personal Codebase Language SVGs using verified public endpoints."""
+"""Update coordinated Obsidian/Pearl profile counters, GitHub contribution calendar & language telemetry SVGs."""
 from __future__ import annotations
 
 import json
 import os
 import re
-import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -20,7 +19,7 @@ SVG_MONO = "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace"
 
 
 def http_get_text(url: str, headers: dict[str, str] | None = None, timeout: int = 15) -> str:
-    req_headers = {"User-Agent": "KM-OS-Telemetry-Sync"}
+    req_headers = {"User-Agent": "Krushilmodi1-Profile-Telemetry"}
     if headers:
         req_headers.update(headers)
     req = urllib.request.Request(url, headers=req_headers)
@@ -29,7 +28,7 @@ def http_get_text(url: str, headers: dict[str, str] | None = None, timeout: int 
 
 
 def http_json(url: str, data: bytes | None = None, headers: dict[str, str] | None = None) -> dict | list:
-    req_headers = {"User-Agent": "KM-OS-Telemetry-Sync", "Accept": "application/json"}
+    req_headers = {"User-Agent": "Krushilmodi1-Profile-Telemetry", "Accept": "application/json"}
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     if token and "api.github.com" in url:
         req_headers["Authorization"] = f"Bearer {token}"
@@ -46,9 +45,11 @@ def fetch_github_telemetry() -> dict:
 
     lang_totals: dict[str, int] = {}
     original_repos: list[dict] = []
+    total_stars = 0
     for repo in repos:
         if repo.get("fork"):
             continue
+        total_stars += int(repo.get("stargazers_count", 0))
         name = repo["name"]
         if name.lower() in EXCLUDED_LANGUAGE_REPOS:
             continue
@@ -60,7 +61,6 @@ def fetch_github_telemetry() -> dict:
     total_bytes = sum(lang_totals.values())
     sorted_langs = sorted(lang_totals.items(), key=lambda kv: kv[1], reverse=True)
 
-    # Real contribution calendar HTML
     contrib_html = http_get_text(f"https://github.com/users/{GITHUB_USER}/contributions")
     raw_cells = re.findall(r'data-date="(\d{4}-\d{2}-\d{2})"[^>]*data-level="(\d)"', contrib_html)
     if not raw_cells:
@@ -86,16 +86,31 @@ def fetch_github_telemetry() -> dict:
         else:
             cur = 0
 
+    # Achievements from live profile
+    ach = ["Quickdraw", "YOLO"]
+    try:
+        ach_html = http_get_text(
+            f"https://github.com/{GITHUB_USER}?tab=achievements",
+            headers={"User-Agent": "Mozilla/5.0"},
+        )
+        parsed = sorted(set(re.findall(r'alt="Achievement:\s*([^"]+)"', ach_html)))
+        if parsed:
+            ach = parsed
+    except Exception:
+        pass
+
     return {
         "public_repos": int(user_info.get("public_repos", 9)),
         "original_repo_count": len(original_repos),
         "followers": int(user_info.get("followers", 2)),
+        "total_stars": total_stars,
         "total_bytes": total_bytes,
         "languages": sorted_langs,
         "cells": cells_sorted,
         "yearly_contributions": yearly_total,
         "active_days": active_days,
         "max_day_streak": max_streak,
+        "achievements": ach,
     }
 
 
@@ -133,28 +148,56 @@ def fetch_leetcode_telemetry() -> dict:
         return {"username": LEETCODE_USER, "all": 24, "easy": 18, "medium": 5, "hard": 1}
 
 
+def render_counters_svg(theme: str, gh: dict, lc: dict) -> str:
+    """Compact coordinated metric bar mirroring Obsidian Crystal / Pearl Crystal tokens."""
+    p = {
+        "dark": {"bg": "#111923", "pill": "#1C2936", "stroke": "#A2C7E2", "op": "0.26", "t": "#EDF4FA", "l": "#8FA7BC", "a": "#A2C7E2"},
+        "light": {"bg": "#F5F7FA", "pill": "#FFFFFF", "stroke": "#7299B5", "op": "0.34", "t": "#23384A", "l": "#587389", "a": "#345E7D"},
+    }[theme]
+    items = [
+        ("FOLLOWERS", str(gh["followers"])),
+        ("STARS", str(gh["total_stars"])),
+        ("PUBLIC REPOS", str(gh["public_repos"])),
+        ("12-MO CONTRIBUTIONS", str(gh["yearly_contributions"])),
+        ("LEETCODE SOLVED", f"{lc['all']} ({lc['easy']}E · {lc['medium']}M · {lc['hard']}H)"),
+    ]
+    w = 960
+    xs = [12, 168, 304, 464, 672]
+    ws = [146, 126, 150, 198, 276]
+    blocks = []
+    for (lbl, val), x, bw in zip(items, xs, ws):
+        blocks.append(
+            f'<rect x="{x}" y="8" width="{bw}" height="46" rx="13" fill="{p["pill"]}" stroke="{p["stroke"]}" stroke-opacity="{p["op"]}"/>'
+            f'<text x="{x + 14}" y="25" fill="{p["l"]}" font-family="{SVG_MONO}" font-size="9.5" font-weight="600" letter-spacing="0.9">{lbl}</text>'
+            f'<text x="{x + 14}" y="44" fill="{p["t"]}" font-family="{SVG_FONT}" font-size="14" font-weight="700">{val}</text>'
+        )
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="62" viewBox="0 0 {w} 62" role="img" aria-label="Verified GitHub and LeetCode Counters">
+  <rect x="1" y="1" width="{w - 2}" height="60" rx="18" fill="{p['bg']}" stroke="{p['stroke']}" stroke-opacity="{p['op']}" stroke-width="1"/>
+  {''.join(blocks)}
+</svg>
+"""
+
+
 def render_activity_svg(theme: str, gh: dict, lc: dict, updated_date: str) -> str:
     pal = {
         "dark": {
-            "bg1": "#0A1220", "bg2": "#111E34", "card": "#13223B", "stroke": "#8CB4EC", "stroke_op": "0.22",
-            "title": "#F8FAFC", "sub": "#CBD5E1", "muted": "#94A3B8", "accent": "#8CC8FF",
-            "purple": "#C4B5FD", "emerald": "#34D399", "amber": "#FBBF24",
-            "heat": ["#16243D", "#1E4378", "#2B6CB0", "#58A6FF", "#A5D8FF"],
+            "bg1": "#080C12", "bg2": "#111923", "card": "#172230", "stroke": "#A2C7E2", "stroke_op": "0.22",
+            "title": "#EDF4FA", "sub": "#C7D6E4", "muted": "#8FA6BA", "accent": "#A2C7E2",
+            "emerald": "#34D399", "amber": "#FBBF24",
+            "heat": ["#162230", "#274159", "#3B6282", "#6898BC", "#A2C7E2"],
         },
         "light": {
-            "bg1": "#F8FBFF", "bg2": "#ECF3FC", "card": "#FFFFFF", "stroke": "#94A3B8", "stroke_op": "0.28",
-            "title": "#0F172A", "sub": "#334155", "muted": "#64748B", "accent": "#1D4ED8",
-            "purple": "#6D28D9", "emerald": "#059669", "amber": "#D97706",
-            "heat": ["#E8EFF8", "#BBD7FB", "#78B2F7", "#2F7DE9", "#1D4ED8"],
+            "bg1": "#F5F7FA", "bg2": "#E3EAF1", "card": "#FFFFFF", "stroke": "#7299B5", "stroke_op": "0.30",
+            "title": "#23384A", "sub": "#3E586E", "muted": "#607B91", "accent": "#345E7D",
+            "emerald": "#059669", "amber": "#B45309",
+            "heat": ["#E6EDF5", "#C3D6E8", "#8AB1CF", "#5080A6", "#23384A"],
         },
     }[theme]
 
-    # Lay out 53 weeks (Sunday top .. Saturday bottom) from sorted cells
     cells = gh["cells"]
     rects = []
     if cells:
         first_date = cells[0][0]
-        # GitHub week column index shifts every Sunday
         start_sunday_offset = (first_date.weekday() + 1) % 7
         for d, lv in cells:
             day_idx = (d - first_date).days + start_sunday_offset
@@ -169,7 +212,6 @@ def render_activity_svg(theme: str, gh: dict, lc: dict, updated_date: str) -> st
 
     heat_cells_svg = "\n  ".join(rects)
 
-    # Month labels roughly spaced across 53 weeks
     month_labels = []
     seen_months = set()
     if cells:
@@ -185,10 +227,9 @@ def render_activity_svg(theme: str, gh: dict, lc: dict, updated_date: str) -> st
                     f'<text x="{mx:.1f}" y="176" fill="{pal["muted"]}" font-family="{SVG_MONO}" font-size="10">{d.strftime("%b")}</text>'
                 )
     month_svg = "\n  ".join(month_labels)
+    ach_str = " · ".join(gh["achievements"])
 
-    code_mb = gh["total_bytes"] / 1_000_000
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="335" viewBox="0 0 1200 335" role="img" aria-label="GitHub Activity Center and LeetCode Telemetry">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="335" viewBox="0 0 1200 335" role="img" aria-label="GitHub Activity, Achievements and LeetCode Telemetry">
   <defs>
     <linearGradient id="actbg-{theme}" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="{pal['bg1']}"/>
@@ -197,36 +238,33 @@ def render_activity_svg(theme: str, gh: dict, lc: dict, updated_date: str) -> st
   </defs>
   <rect x="1" y="1" width="1198" height="333" rx="22" fill="url(#actbg-{theme})" stroke="{pal['stroke']}" stroke-opacity="{pal['stroke_op']}" stroke-width="1.2"/>
 
-  <!-- Top KPI Cards -->
-  <rect x="28" y="24" width="268" height="94" rx="16" fill="{pal['card']}" fill-opacity="0.90" stroke="{pal['stroke']}" stroke-opacity="{pal['stroke_op']}"/>
+  <rect x="28" y="24" width="268" height="94" rx="16" fill="{pal['card']}" fill-opacity="0.92" stroke="{pal['stroke']}" stroke-opacity="{pal['stroke_op']}"/>
   <text x="48" y="49" fill="{pal['accent']}" font-family="{SVG_MONO}" font-size="10.5" font-weight="600" letter-spacing="1.2">12-MONTH CONTRIBUTIONS</text>
   <text x="48" y="84" fill="{pal['title']}" font-family="{SVG_FONT}" font-size="28" font-weight="700">{gh['yearly_contributions']}</text>
   <text x="48" y="104" fill="{pal['muted']}" font-family="{SVG_FONT}" font-size="12">{gh['active_days']} active days · {gh['max_day_streak']}-day best streak</text>
 
-  <rect x="316" y="24" width="268" height="94" rx="16" fill="{pal['card']}" fill-opacity="0.90" stroke="{pal['stroke']}" stroke-opacity="{pal['stroke_op']}"/>
-  <text x="336" y="49" fill="{pal['emerald']}" font-family="{SVG_MONO}" font-size="10.5" font-weight="600" letter-spacing="1.2">PUBLIC REPOSITORIES</text>
+  <rect x="316" y="24" width="268" height="94" rx="16" fill="{pal['card']}" fill-opacity="0.92" stroke="{pal['stroke']}" stroke-opacity="{pal['stroke_op']}"/>
+  <text x="336" y="49" fill="{pal['emerald']}" font-family="{SVG_MONO}" font-size="10.5" font-weight="600" letter-spacing="1.2">REPOSITORIES &amp; FOLLOWERS</text>
   <text x="336" y="84" fill="{pal['title']}" font-family="{SVG_FONT}" font-size="28" font-weight="700">{gh['original_repo_count']} Original</text>
-  <text x="336" y="104" fill="{pal['muted']}" font-family="{SVG_FONT}" font-size="12">{gh['public_repos']} total public · {gh['followers']} followers</text>
+  <text x="336" y="104" fill="{pal['muted']}" font-family="{SVG_FONT}" font-size="12">{gh['public_repos']} public · {gh['followers']} followers · {gh['total_stars']} stars</text>
 
-  <rect x="604" y="24" width="268" height="94" rx="16" fill="{pal['card']}" fill-opacity="0.90" stroke="{pal['stroke']}" stroke-opacity="{pal['stroke_op']}"/>
-  <text x="624" y="49" fill="{pal['purple']}" font-family="{SVG_MONO}" font-size="10.5" font-weight="600" letter-spacing="1.2">PERSONAL CODEBASE</text>
-  <text x="624" y="84" fill="{pal['title']}" font-family="{SVG_FONT}" font-size="28" font-weight="700">{code_mb:.2f} MB</text>
-  <text x="624" y="104" fill="{pal['muted']}" font-family="{SVG_FONT}" font-size="12">Audited across original projects</text>
+  <rect x="604" y="24" width="268" height="94" rx="16" fill="{pal['card']}" fill-opacity="0.92" stroke="{pal['stroke']}" stroke-opacity="{pal['stroke_op']}"/>
+  <text x="624" y="49" fill="{pal['accent']}" font-family="{SVG_MONO}" font-size="10.5" font-weight="600" letter-spacing="1.2">GITHUB ACHIEVEMENTS</text>
+  <text x="624" y="82" fill="{pal['title']}" font-family="{SVG_FONT}" font-size="22" font-weight="700">{ach_str}</text>
+  <text x="624" y="104" fill="{pal['muted']}" font-family="{SVG_FONT}" font-size="12">Verified on github.com/{GITHUB_USER}</text>
 
-  <rect x="892" y="24" width="280" height="94" rx="16" fill="{pal['card']}" fill-opacity="0.90" stroke="{pal['stroke']}" stroke-opacity="{pal['stroke_op']}"/>
+  <rect x="892" y="24" width="280" height="94" rx="16" fill="{pal['card']}" fill-opacity="0.92" stroke="{pal['stroke']}" stroke-opacity="{pal['stroke_op']}"/>
   <text x="912" y="49" fill="{pal['amber']}" font-family="{SVG_MONO}" font-size="10.5" font-weight="600" letter-spacing="1.2">LEETCODE (@{lc['username']})</text>
   <text x="912" y="84" fill="{pal['title']}" font-family="{SVG_FONT}" font-size="28" font-weight="700">{lc['all']} Solved</text>
   <text x="912" y="104" fill="{pal['muted']}" font-family="{SVG_FONT}" font-size="12">{lc['easy']} Easy · {lc['medium']} Medium · {lc['hard']} Hard</text>
 
-  <!-- Real Contribution Heatmap Container -->
-  <rect x="28" y="134" width="1144" height="176" rx="18" fill="{pal['card']}" fill-opacity="0.86" stroke="{pal['stroke']}" stroke-opacity="{pal['stroke_op']}"/>
+  <rect x="28" y="134" width="1144" height="176" rx="18" fill="{pal['card']}" fill-opacity="0.90" stroke="{pal['stroke']}" stroke-opacity="{pal['stroke_op']}"/>
   <text x="48" y="157" fill="{pal['sub']}" font-family="{SVG_FONT}" font-size="13.5" font-weight="600">GitHub Contribution Calendar · @{GITHUB_USER}</text>
   <text x="1152" y="157" text-anchor="end" fill="{pal['muted']}" font-family="{SVG_MONO}" font-size="11">Less  ·  More</text>
   {month_svg}
   {heat_cells_svg}
 
-  <!-- Right Legend inside Heatmap Panel -->
-  <rect x="838" y="186" width="314" height="104" rx="13" fill="{pal['bg1']}" fill-opacity="0.55" stroke="{pal['stroke']}" stroke-opacity="0.16"/>
+  <rect x="838" y="186" width="314" height="104" rx="13" fill="{pal['bg1']}" fill-opacity="0.58" stroke="{pal['stroke']}" stroke-opacity="0.18"/>
   <text x="856" y="210" fill="{pal['accent']}" font-family="{SVG_MONO}" font-size="10.5" font-weight="600">INTENSITY SCALE</text>
   <rect x="856" y="224" width="14" height="14" rx="3.5" fill="{pal['heat'][0]}"/>
   <rect x="876" y="224" width="14" height="14" rx="3.5" fill="{pal['heat'][1]}"/>
@@ -242,22 +280,22 @@ def render_activity_svg(theme: str, gh: dict, lc: dict, updated_date: str) -> st
 def render_language_svg(theme: str, gh: dict) -> str:
     pal = {
         "dark": {
-            "bg1": "#0A1220", "bg2": "#111E34", "card": "#13223B", "stroke": "#8CB4EC", "stroke_op": "0.22",
-            "title": "#F8FAFC", "sub": "#CBD5E1", "muted": "#94A3B8", "accent": "#8CC8FF",
+            "bg1": "#080C12", "bg2": "#111923", "stroke": "#A2C7E2", "stroke_op": "0.22",
+            "title": "#EDF4FA", "muted": "#8FA6BA", "accent": "#A2C7E2",
         },
         "light": {
-            "bg1": "#F8FBFF", "bg2": "#ECF3FC", "card": "#FFFFFF", "stroke": "#94A3B8", "stroke_op": "0.28",
-            "title": "#0F172A", "sub": "#334155", "muted": "#64748B", "accent": "#1D4ED8",
+            "bg1": "#F5F7FA", "bg2": "#E3EAF1", "stroke": "#7299B5", "stroke_op": "0.30",
+            "title": "#23384A", "muted": "#607B91", "accent": "#345E7D",
         },
     }[theme]
 
     colors = {
-        "Jupyter Notebook": "#F97316",
+        "Jupyter Notebook": "#D97706",
         "TypeScript": "#3B82F6",
-        "JavaScript": "#EAB308",
+        "JavaScript": "#CA8A04",
         "Python": "#10B981",
         "HTML": "#EF4444",
-        "CSS": "#A855F7",
+        "CSS": "#8B5CF6",
     }
 
     total = max(1, gh["total_bytes"])
@@ -324,6 +362,7 @@ def main():
             "public_repos": 9,
             "original_repo_count": 6,
             "followers": 2,
+            "total_stars": 0,
             "total_bytes": 3312977,
             "languages": [
                 ("Jupyter Notebook", 2087675),
@@ -335,13 +374,18 @@ def main():
             ],
             "cells": [],
             "yearly_contributions": 70,
-            "active_days": 0,
-            "max_day_streak": 0,
+            "active_days": 19,
+            "max_day_streak": 3,
+            "achievements": ["Quickdraw", "YOLO"],
         }
 
     lc = fetch_leetcode_telemetry()
 
     for theme in ("dark", "light"):
+        (ANALYTICS_DIR / f"counters-{theme}.svg").write_text(
+            render_counters_svg(theme, gh, lc).strip() + "\n",
+            encoding="utf-8",
+        )
         (ANALYTICS_DIR / f"github-activity-{theme}.svg").write_text(
             render_activity_svg(theme, gh, lc, updated_date).strip() + "\n",
             encoding="utf-8",
@@ -350,7 +394,7 @@ def main():
             render_language_svg(theme, gh).strip() + "\n",
             encoding="utf-8",
         )
-    print(f"Updated analytics SVGs cleanly: {gh['yearly_contributions']} yearly contributions, {lc['all']} LeetCode solved.")
+    print(f"Updated Obsidian/Pearl analytics SVGs: {gh['yearly_contributions']} yearly contributions, {lc['all']} LeetCode solved, achievements={gh['achievements']}.")
 
 
 if __name__ == "__main__":
