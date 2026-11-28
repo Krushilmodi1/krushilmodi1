@@ -31,7 +31,7 @@
     </picture>
   </a>
   &nbsp;
-  <a href="https://docs.google.com/document/d/1ngGxkqG3lVIJSdmdA-Il-TCNrzacTAon/preview">
+  <a href="https://krushilmodi.netlify.app/resume/Krushil_Modi_Resume.pdf">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/ui/cta-resume-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/ui/cta-resume-light.svg" />
@@ -85,7 +85,7 @@
 
 <a id="krushil-modi"></a>
 
-> **Krushil Modi** — **M.Sc. Big Data Analysis** student at **St. Xavier's College (Autonomous), Ahmedabad** (<code>2025&ndash;2027</code>, pursuing) and **B.C.A.** graduate from **Indus University, Ahmedabad** (<code>8.86&nbsp;/&nbsp;10&nbsp;CGPA</code>). I work at the intersection of **Data Analytics, Machine Learning, and Full-Stack Software Engineering**, focusing on spatial thermal modeling, tabular risk pipelines, and multivariate behavioral research. Open to internships across **Data Science, AI/ML, and Software Engineering**.
+> **Krushil Modi** — **M.Sc. in Big Data Analytics &amp; AI** student at **St. Xavier's College (Autonomous), Ahmedabad** (<code>2025&ndash;2027</code>, pursuing) and **B.C.A.** graduate from **Indus University, Ahmedabad** (<code>8.86&nbsp;/&nbsp;10&nbsp;CGPA</code>). I work at the intersection of **Data Analytics, Machine Learning, and Full-Stack Software Engineering**, focusing on spatial thermal modeling, tabular risk pipelines, and multivariate behavioral research. Open to internships across **Data Science, AI/ML, and Software Engineering**.
 
 ---
 
@@ -98,9 +98,9 @@
 </picture>
 </div>
 
-### Flagship Showcase — Ahmedabad Urban Heat Mitigation &amp; Thermal PINN
+### Flagship Showcase — Mitigating Urban Heat &amp; Enhancing Cooling Strategies through Deep Learning
 
-**Repository:** [`Krushilmodi1/urban_heat_mitigation`](https://github.com/Krushilmodi1/urban_heat_mitigation) · `Python` · `PyTorch` · `GeoPandas` · `Scikit-Learn` · `Leaflet` · `Chart.js`
+**Repository:** [`Krushilmodi1/urban_heat_mitigation`](https://github.com/Krushilmodi1/urban_heat_mitigation) · **Live Demo:** [`krushilmodi.netlify.app/demos/urban-heat/ ↗`](https://krushilmodi.netlify.app/demos/urban-heat/) · **Case Study:** [`Portfolio Breakdown ↗`](https://krushilmodi.netlify.app/projects/urban-heat) · `Python` · `PyTorch` · `GeoPandas` · `Scikit-Learn` · `Leaflet` · `Chart.js`
 
 - **Objective &amp; Problem:** Discretized metropolitan Ahmedabad into **1,661 spatial grid cells (1,570 km²)** at 1 km resolution to investigate relationships between building density, Land Surface Temperature (`LST`, domain baseline `32.08 °C`), and simulated microclimate cooling interventions while preventing spatial autocorrelation leakage.
 - **Methodology &amp; Findings:** Benchmarked linear (`Ridge Regression`), tree ensemble (`Random Forest`), neural (`Deep MLP`), and physics-regularized **PyTorch PINN (`λ_pde = 0.1`)** models across strict **contiguous 8 km spatial block holdouts** (`n_test = 780`, residual `Moran's I = -0.006`, `p = 0.44`). Physics regularization reduced the formulated 2D thermal PDE residual MSE by **22.2%** (`0.962 -> 0.748`), while Ridge achieved the lowest holdout RMSE (`0.396 °C`, `R² = 0.056`) against PINN (`0.405 °C`).
@@ -125,9 +125,9 @@
 
 ---
 
-### Featured Research Case Study — Impact of Short-Form Video on Academic Performance
+### Featured Research Case Study — Impact of Short-Form Video Usage on Academic Performance
 
-**Repository:** [`Krushilmodi1/Impact-of-shortform_video`](https://github.com/Krushilmodi1/Impact-of-shortform_video) · `Python` · `Pandas` · `SciPy` · `Scikit-Learn` · `K-Means` · `LDA` · `ANOVA`
+**Repository:** [`Krushilmodi1/Impact-of-shortform_video`](https://github.com/Krushilmodi1/Impact-of-shortform_video) · **Case Study:** [`Interactive Cohort Breakdown ↗`](https://krushilmodi.netlify.app/projects/shortform-video) · `Python` · `Pandas` · `SciPy` · `Scikit-Learn` · `K-Means` · `LDA` · `ANOVA`
 
 - **Dataset &amp; Objective:** Investigated self-reported academic and digital habit patterns across **207 student respondents (`29` features)** structured into five behavioral subscales (`Usage Behaviour`, `Attention Fragmentation`, `Cognitive Load`, `Academic Impact`, `Sleep & Self-Regulation`) alongside cumulative `GPA`.
 - **Verified Findings:** Pearson correlation surfaced strong inverse associations between `GPA` and **Academic Impact (`r = -0.72`)**, **Cognitive Load (`-0.68`)**, and **Attention Fragmentation (`-0.67`)**. K-Means (`k = 3`, validated via LDA projection) segmented `Low (41)`, `Moderate (102)`, and `High (64)` cohorts with significant group `GPA` variance (**One-Way ANOVA `F = 500.23, p < 0.001`**; daily short-video exposure `F = 11.75, p < 0.001`, after confirming normality and Levene variance equality `p = 0.1812`).
@@ -167,9 +167,9 @@
 </picture>
 </div>
 
-### AI-Powered UPI Cyber Fraud Detection (`FraudGuard`)
+### UPI FraudGuard — AI-Powered Fraud Detection Platform
 
-**Repository:** [`Krushilmodi1/upi-fraud-detection`](https://github.com/Krushilmodi1/upi-fraud-detection) · **Live Demo:** [`upi-frauddetection.netlify.app ↗`](https://upi-frauddetection.netlify.app/) · `XGBoost` · `Random Forest` · `FastAPI` · `React` · `Node.js` · `MongoDB`
+**Repository:** [`Krushilmodi1/upi-fraud-detection`](https://github.com/Krushilmodi1/upi-fraud-detection) · **Live Demo:** [`upi-frauddetection.netlify.app ↗`](https://upi-frauddetection.netlify.app/) · **Case Study:** [`Architecture Breakdown ↗`](https://krushilmodi.netlify.app/projects/upi-fraudguard) · `XGBoost` · `Random Forest` · `FastAPI` · `React` · `Node.js` · `MongoDB`
 
 End-to-end risk classification pipeline evaluated over **26,393 UPI transactions**, comparing gradient-boosted trees and classical classifiers with anomaly detection and deploying a live scoring dashboard (`97.04%` accuracy, `0.9591` ROC-AUC, `91.02%` F1 score) alongside 1930 cyber-helpline alert guidance.
 
@@ -324,7 +324,7 @@ Open to **Data Analytics, Artificial Intelligence, Machine Learning, and Softwar
     </picture>
   </a>
   &nbsp;
-  <a href="https://docs.google.com/document/d/1ngGxkqG3lVIJSdmdA-Il-TCNrzacTAon/preview">
+  <a href="https://krushilmodi.netlify.app/resume/Krushil_Modi_Resume.pdf">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/ui/cta-resume-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/ui/cta-resume-light.svg" />
