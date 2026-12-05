@@ -66,9 +66,9 @@ def build_hero(theme: str) -> None:
     d.rounded_rectangle((28, 28, W - 28, H - 28), radius=34, outline=border_c, width=3)
 
     px = 136
-    d.text((px, 128), "ASPIRING DATA ENGINEER  ·  M.SC. BIG DATA ANALYTICS & AI", font=load_font("semi", 31), fill=accent)
-    d.text((px - 4, 192), "Krushil Modi", font=load_font("bold", 168), fill=fg)
-    d.text((px, 414), "Finding meaning in data. Engineering what comes next.", font=load_font("italic", 44), fill=sub)
+    d.text((px, 124), "DATA ENGINEERING · DATA ANALYTICS · DATA SCIENCE · AI & ML", font=load_font("semi", 32), fill=accent)
+    d.text((px - 4, 188), "Krushil Modi", font=load_font("bold", 168), fill=fg)
+    d.text((px, 410), "Turning curiosity into knowledge, and knowledge into meaningful solutions.", font=load_font("italic", 40), fill=sub)
 
     out = base.resize((1280, 320), Image.Resampling.LANCZOS).convert("RGB")
     dest = HERO_DIR / f"hero-{theme}.png"
@@ -85,7 +85,7 @@ def build_compact_actions() -> None:
     specs = [
         ("portfolio", "Portfolio ↗", 104, True),
         ("resume", "Resume PDF ↗", 116, True),
-        ("ai", "Ask My Portfolio ↗", 142, False),
+        ("ai", "Meet Milo ↗", 104, False),
         ("linkedin", "LinkedIn", 80, False),
         ("leetcode", "LeetCode", 84, False),
         ("email", "Email", 66, False),

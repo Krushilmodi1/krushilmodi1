@@ -3,13 +3,13 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero/hero-dark.png" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/hero/hero-light.png" />
-  <img src="./assets/hero/hero-dark.png" alt="Krushil Modi — Aspiring Data Engineer and M.Sc. Big Data Analytics &amp; AI Student" width="100%" />
+  <img src="./assets/hero/hero-dark.png" alt="Krushil Modi — Data Engineering · Data Analytics · Data Science · AI &amp; Machine Learning | M.Sc. Big Data Analytics" width="100%" />
 </picture>
 
-<p align="center"><a href="https://krushilmodi.netlify.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/cta-portfolio-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/ui/cta-portfolio-light.svg" /><img src="./assets/ui/cta-portfolio-dark.svg" alt="Portfolio" height="28" /></picture></a>&#160;<a href="https://krushilmodi.netlify.app/resume/Krushil_Modi_Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/cta-resume-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/ui/cta-resume-light.svg" /><img src="./assets/ui/cta-resume-dark.svg" alt="Resume PDF" height="28" /></picture></a>&#160;<a href="https://krushilmodi.netlify.app/?open=assistant"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/cta-ai-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/ui/cta-ai-light.svg" /><img src="./assets/ui/cta-ai-dark.svg" alt="Ask My Portfolio" height="28" /></picture></a>&#160;<a href="https://www.linkedin.com/in/krushil-modi-803037268/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/cta-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/ui/cta-linkedin-light.svg" /><img src="./assets/ui/cta-linkedin-dark.svg" alt="LinkedIn" height="28" /></picture></a>&#160;<a href="https://leetcode.com/u/krushilModi/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/cta-leetcode-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/ui/cta-leetcode-light.svg" /><img src="./assets/ui/cta-leetcode-dark.svg" alt="LeetCode" height="28" /></picture></a>&#160;<a href="mailto:krushilmodi1234@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/cta-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/ui/cta-email-light.svg" /><img src="./assets/ui/cta-email-dark.svg" alt="Email" height="28" /></picture></a>&#160;<img src="https://komarev.com/ghpvc/?username=Krushilmodi1&amp;label=VIEWS&amp;color=386d94&amp;style=for-the-badge" alt="Profile Views Counter" height="28" /></p>
+<p align="center"><a href="https://krushilmodi.netlify.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/cta-portfolio-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/ui/cta-portfolio-light.svg" /><img src="./assets/ui/cta-portfolio-dark.svg" alt="Portfolio" height="28" /></picture></a>&#160;<a href="https://krushilmodi.netlify.app/resume/Krushil_Modi_Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/cta-resume-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/ui/cta-resume-light.svg" /><img src="./assets/ui/cta-resume-dark.svg" alt="Resume PDF" height="28" /></picture></a>&#160;<a href="https://krushilmodi.netlify.app/?open=assistant"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/cta-ai-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/ui/cta-ai-light.svg" /><img src="./assets/ui/cta-ai-dark.svg" alt="Meet Milo" height="28" /></picture></a>&#160;<a href="https://www.linkedin.com/in/krushil-modi-803037268/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/cta-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/ui/cta-linkedin-light.svg" /><img src="./assets/ui/cta-linkedin-dark.svg" alt="LinkedIn" height="28" /></picture></a>&#160;<a href="https://leetcode.com/u/krushilModi/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/cta-leetcode-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/ui/cta-leetcode-light.svg" /><img src="./assets/ui/cta-leetcode-dark.svg" alt="LeetCode" height="28" /></picture></a>&#160;<a href="mailto:krushilmodi1234@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/cta-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/ui/cta-email-light.svg" /><img src="./assets/ui/cta-email-dark.svg" alt="Email" height="28" /></picture></a>&#160;<img src="https://komarev.com/ghpvc/?username=Krushilmodi1&amp;label=VIEWS&amp;color=386d94&amp;style=for-the-badge" alt="Profile Views Counter" height="28" /></p>
 
 <p align="center">
-  <a href="#data-engineering">Data Pipeline</a> &middot;
+  <a href="#data-engineering">Data Pipeline Demo</a> &middot;
   <a href="#selected-work">Selected Work</a> &middot;
   <a href="#skills">Technical Stack</a> &middot;
   <a href="#education">Education &amp; Certificates</a> &middot;
@@ -19,14 +19,14 @@
 
 </div>
 
-I&apos;m an **M.Sc. in Big Data Analytics &amp; AI** student at **St. Xavier&apos;s College (Autonomous), Ahmedabad** (`2025–2027`, pursuing) working toward a career in **Data Engineering**, following a **B.C.A.** from **Indus University** (`8.86 / 10 CGPA`). I enjoy cleaning messy data, building machine learning models, and creating interactive web applications that make complex findings easy to explore.
+I&apos;m a postgraduate student pursuing an **M.Sc. in Big Data Analytics** at **St. Xavier&apos;s College (Autonomous), Ahmedabad** (`2025–2027`), following a **B.C.A.** from **Indus University** (`8.86 / 10 CGPA`). I enjoy exploring messy datasets, building machine learning and data engineering workflows, and turning complex analysis into clear visual applications. Focused on opportunities across **Data Engineering, Data Analytics, Data Science, AI &amp; Machine Learning, and Business Intelligence**.
 
 ---
 
 <a id="data-engineering"></a>
 ## Data Engineering Demonstration
 
-**Urban Spatial Grid ETL &amp; SQLite Quality Warehouse** — [Live Warehouse Explorer ↗](https://krushilmodi.netlify.app/demos/data-pipeline/) · [Pipeline Source &amp; Unit Tests](https://github.com/Krushilmodi1/portfolio/tree/main/pipelines)
+**Data Processing &amp; Analysis Pipeline** — [Live Pipeline Console ↗](https://krushilmodi.netlify.app/demos/data-pipeline/) · [Pipeline Source &amp; Unit Tests](https://github.com/Krushilmodi1/portfolio/tree/main/pipelines)
 
 - Ingests `1,661` gridded spatial records, enforces coordinate/spectral schema contracts (`0` duplicates, `0` null primary keys), normalizes rows across `3` relational SQLite tables (`dim_grid_cells`, `fact_thermal_observations`, `fact_cooling_scenarios`), and verifies integrity via automated `python -m unittest` (`5 / 5` checks passing).
 
@@ -108,7 +108,7 @@ I&apos;m an **M.Sc. in Big Data Analytics &amp; AI** student at **St. Xavier&apo
 ### Supporting Projects
 
 - **[Nestory — Real Estate Marketplace](https://github.com/Krushilmodi1/real-estate-marketplace)** ([Case Study](https://krushilmodi.netlify.app/projects/real-estate-marketplace)) — Typed `React 18`, `TypeScript`, `shadcn/ui`, `Supabase`, and `Google Maps` property discovery frontend (`nestory-marketplace-main`, superseding the empty `mern-estate` repo).
-- **[Personal Portfolio &amp; AI Assistant](https://github.com/Krushilmodi1/portfolio)** ([Live Site ↗](https://krushilmodi.netlify.app/)) — Obsidian/Pearl translucent web experience hosting interactive dashboards, `Ctrl+K` search, and *Ask My Portfolio*.
+- **[Personal Portfolio &amp; Milo AI Companion](https://github.com/Krushilmodi1/portfolio)** ([Live Site ↗](https://krushilmodi.netlify.app/)) — Fluid Glass portfolio featuring circular portrait, independent project dashboards, `Ctrl+K` search, and **Milo** (AI + Open-Meteo weather companion).
 - **[CodeAlpha Python Tasks](https://github.com/Krushilmodi1/CodeAlpha_tasks)** — Introductory practice scripts (Iris KNN, Unemployment EDA, Linear Regression).
 
 ---
@@ -128,7 +128,7 @@ I&apos;m an **M.Sc. in Big Data Analytics &amp; AI** student at **St. Xavier&apo
 <a id="education"></a>
 ## Education &amp; Credentials
 
-- **M.Sc. in Big Data Analytics &amp; AI** — *St. Xavier&apos;s College (Autonomous), Ahmedabad* (`2025 – 2027`, pursuing)
+- **M.Sc. in Big Data Analytics** — *St. Xavier&apos;s College (Autonomous), Ahmedabad* (`2025 – 2027`, pursuing)
 - **Bachelor of Computer Applications (B.C.A.)** — *Indus University, Ahmedabad* (`2022 – 2025`, `8.86 / 10 CGPA`)
 
 **Verified Course Completions &amp; Badges:**
@@ -166,8 +166,8 @@ I&apos;m an **M.Sc. in Big Data Analytics &amp; AI** student at **St. Xavier&apo
 
 ### Connect
 
-[Portfolio](https://krushilmodi.netlify.app/) · [Resume (PDF)](https://krushilmodi.netlify.app/resume/Krushil_Modi_Resume.pdf) · [Ask My Portfolio](https://krushilmodi.netlify.app/?open=assistant) · [LinkedIn](https://www.linkedin.com/in/krushil-modi-803037268/) · [Email](mailto:krushilmodi1234@gmail.com)
+[Portfolio](https://krushilmodi.netlify.app/) · [Resume (PDF)](https://krushilmodi.netlify.app/resume/Krushil_Modi_Resume.pdf) · [Meet Milo](https://krushilmodi.netlify.app/?open=assistant) · [LinkedIn](https://www.linkedin.com/in/krushil-modi-803037268/) · [Email](mailto:krushilmodi1234@gmail.com)
 
-*Finding meaning in data. Engineering what comes next.*
+*Turning curiosity into knowledge, and knowledge into meaningful solutions.*
 
 </div>
