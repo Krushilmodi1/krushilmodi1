@@ -91,15 +91,15 @@ I&apos;m a postgraduate student pursuing an **M.Sc. in Big Data Analytics** at *
 
 ---
 
-### 3. UPI FraudGuard — AI-Powered Fraud Detection Platform
-`XGBoost` · `Random Forest` · `FastAPI` · `React` · `Express` · `MongoDB` · [Full-Stack App ↗](https://upi-frauddetection.netlify.app/) · [Synthetic Risk Explorer ↗](https://krushilmodi.netlify.app/demos/upi-fraudguard/) · [Repository](https://github.com/Krushilmodi1/upi-fraud-detection)
+### 3. UPI FraudGuard — Explainable Full-Stack Fraud Detection Platform
+`XGBoost` · `TreeSHAP` · `FastAPI` · `TF-IDF NLP` · `Docker` · `React` · `Express` · `MongoDB` · `pytest` · [Full-Stack App (1-Click Demo) ↗](https://upi-frauddetection.netlify.app/login) · [Synthetic Risk Explorer ↗](https://krushilmodi.netlify.app/demos/upi-fraudguard/) · [Repository](https://github.com/Krushilmodi1/upi-fraud-detection)
 
-- Trained over `26,393` synthetic UPI transactions (`18` engineered signals led by `amount_zscore` at `44.75%`): **XGBoost** achieved `97.04%` accuracy, `0.9591` ROC-AUC, and `91.02%` F1 alongside Isolation Forest anomaly detection (`0.8173` AUC).
-- Features both a login-gated Netlify + Express/FastAPI app (`upi-frauddetection.netlify.app`, free-tier Render API sleeps when idle) and an open client-side [Synthetic Risk Explorer](https://krushilmodi.netlify.app/demos/upi-fraudguard/). *(Educational ML demo — not a banking service.)*
+- Trained with a leak-free `GroupShuffleSplit(group=user_id)` pipeline across `26,393` UPI transactions (`4,818` unique users, `13` transaction-time features): **XGBoost (`threshold = 0.78`)** achieves **`0.9738` ROC-AUC, `0.9526` PR-AUC, `92.97%` F1, `99.06%` Precision, and `87.59%` Recall at `0.18%` FPR** (`89.36%` recall at `≤1%` FPR; 5-fold group CV ROC-AUC: `0.9670 ± 0.0023`), alongside **Isolation Forest** anomaly scoring (`0.9428` ROC-AUC).
+- Serves real-time `ALLOW / FLAG_REVIEW / BLOCK` scoring with **native TreeSHAP top-4 risk drivers**, **TF-IDF + Logistic Regression** complaint intent triage (`83.33%` holdout accuracy across 5 UPI intents), **1-click Demo Recruiter Login**, **Docker Compose**, and **pytest + GitHub Actions CI**. *(Educational ML demo — free-tier Render API wakes on first request.)*
 
 <p align="center">
-  <a href="https://krushilmodi.netlify.app/demos/upi-fraudguard/">
-    <img src="./assets/projects/upi-roc-curves.png" alt="ROC Curve Comparison — Logistic Regression, Decision Tree, Random Forest, XGBoost" width="96%" />
+  <a href="https://upi-frauddetection.netlify.app/login">
+    <img src="./assets/projects/upi-roc-curves.png" alt="ROC and Precision-Recall Curves (Unseen Users) — Logistic Regression, Random Forest, XGBoost" width="96%" />
   </a>
 </p>
 
@@ -119,9 +119,9 @@ I&apos;m a postgraduate student pursuing an **M.Sc. in Big Data Analytics** at *
 | Focus Area | Applied Tools &amp; Coursework |
 | :--- | :--- |
 | **Data Engineering &amp; SQL** | `Python` · `SQL` · `SQLite3` · `Pandas` · `NumPy` · `GeoPandas` · `Google Earth Engine` · `ETL &amp; Schema Validation` · `unittest` |
-| **Machine Learning &amp; Statistics** | `PyTorch` · `PINNs` · `Scikit-Learn` · `XGBoost` · `Random Forest` · `K-Means` · `LDA` · `Isolation Forest` · `ANOVA` |
+| **Machine Learning &amp; Statistics** | `PyTorch` · `PINNs` · `Scikit-Learn` · `XGBoost` · `TreeSHAP` · `Random Forest` · `TF-IDF` · `K-Means` · `Isolation Forest` · `ANOVA` |
 | **BI &amp; Visualization** | `Power BI` *(2-Day BI Workshop)* · `Chart.js` · `Leaflet` · `Matplotlib` · `Seaborn` |
-| **Software Engineering &amp; DB** | `React` · `TypeScript` · `FastAPI` · `Node.js` · `Express.js` · `Django` · `MongoDB Atlas` · `MySQL` · `Supabase` |
+| **Software Engineering &amp; DB** | `React` · `TypeScript` · `FastAPI` · `Node.js` · `Express.js` · `Docker` · `pytest` · `GitHub Actions` · `MongoDB Atlas` · `MySQL` |
 
 ---
 
